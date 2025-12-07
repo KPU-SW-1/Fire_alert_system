@@ -19,7 +19,7 @@
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
     <!-- 분리된 로직 파일 불러오기 -->
-    <script src="./fire_system_logic.js"></script>
+    <script src="./fire_alert_system.js"></script>
     
     <style>
         /* 커스텀 애니메이션 */
@@ -299,9 +299,7 @@
                                 <Server size={20} className="text-slate-400" /> 시스템 동작 다이어그램
                             </h2>
                             <div className="flex-1 flex flex-col justify-center items-center gap-8 relative z-10">
-                                {!currentStep ? (
-                                    <div className="absolute inset-0 flex items-center justify-center bg-white/80 text-slate-400">데이터 수신 대기 중...</div>
-                                ) : null}
+                                {/* 오버레이(대기 중 글자) 제거됨 */}
                                 <div className="flex w-full justify-around items-center">
                                     {/* Sensors Group */}
                                     <div className="flex flex-col gap-6">
