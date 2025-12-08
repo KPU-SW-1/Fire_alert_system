@@ -56,10 +56,16 @@ window.generateSimulationStep = (stepCount) => {
     let reason = "-";
 
     if (envType === "FIRE" && actualAlarm) {
+        //  화재가 났고 알람이 울렸지만, 제어기가 꺼져있는 경우 (시스템 오류 상황)
+        if (!actualCtrl || !actualHeatSensor || !actualSmokeSensor) {
+            status = "Warning";
+            reason = "제어기 또는 센서 미작동 (알람 우연히 오작동)";
+        } else {
         status = "Normal";
         reason = "정상 작동 (화재 감지)";
+          }
     } else if (envType === "SAFE" && !actualAlarm) {
-        // [수정된 부분] 안전한 상황에서 알람이 안 울렸더라도, 
+        // 안전한 상황에서 알람이 안 울렸더라도, 
         // 센서가 잘못된 값(오작동)을 보이면 Warning으로 처리
         if (actualHeatSensor !== expectHeat || actualSmokeSensor !== expectSmoke) {
             status = "Warning";
